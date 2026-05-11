@@ -1,0 +1,13 @@
+WITH Recursive DirectReports AS (
+    SELECT employee_id, employee_name
+    FROM Employee
+    WHERE employee_name = '홍길동'
+    UNION ALL
+    SELECT e.employee_id, e.employee_name
+    FROM Employee e
+             JOIN Manager_Worker mw ON e.employee_id = mw.employee_worker
+             JOIN DirectReports dr ON mw.employee_manager = dr.employee_id
+)
+SELECT DISTINCT employee_name
+FROM DirectReports
+WHERE employee_name <> '홍길동';

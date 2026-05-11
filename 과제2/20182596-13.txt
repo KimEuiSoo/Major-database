@@ -1,0 +1,8 @@
+Update customer
+Set customer_type = 'VIP'
+Where customer_id IN (
+    Select d.customer_id From depositor d
+    Join account a ON d.account_number = a.account_number
+    Group by d.customer_id
+    Having SUM(a.balance) >= 100
+);

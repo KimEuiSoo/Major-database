@@ -1,0 +1,15 @@
+SELECT
+    E.employee_name AS employee_name,
+    (
+        SELECT COUNT(CB.customer_id)
+        FROM Customer_Banker CB
+        WHERE CB.employee_id = E.employee_id
+    ) AS customer_count
+FROM
+    Employee E
+WHERE
+    EXISTS (
+        SELECT 1
+        FROM Customer_Banker CB
+        WHERE CB.employee_id = E.employee_id
+    );

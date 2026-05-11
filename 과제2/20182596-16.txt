@@ -1,0 +1,24 @@
+CREATE VIEW all_customer AS
+SELECT DISTINCT
+    LB.branch_name,
+    C.customer_name
+FROM
+    Loan_Branch LB
+JOIN
+    Borrower B ON LB.loan_number = B.loan_number
+JOIN
+    Customer C ON B.customer_id = C.customer_id
+
+UNION
+
+SELECT
+    LB.branch_name,
+    C.customer_name
+FROM
+    Depositor D
+JOIN
+    Customer C ON D.customer_id = C.customer_id
+JOIN
+    Account A ON D.account_number = A.account_number
+JOIN
+    Loan_Branch LB ON A.account_number = LB.loan_number;

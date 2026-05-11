@@ -1,0 +1,12 @@
+CREATE VIEW only_account_customer AS
+SELECT DISTINCT
+    C.customer_name,
+    C.customer_city
+FROM
+    Customer C
+JOIN
+    Depositor D ON C.customer_id = D.customer_id
+LEFT JOIN
+    Borrower B ON C.customer_id = B.customer_id
+WHERE
+    B.customer_id IS NULL;

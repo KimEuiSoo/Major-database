@@ -1,0 +1,4 @@
+Select customer_name From customer
+Where customer.customer_city in (
+	Select branch_city From branch
+);

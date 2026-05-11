@@ -1,0 +1,7 @@
+SELECT B1.branch_name
+FROM Branch B1
+WHERE B1.branch_city = '부산' AND B1.assets > ALL (
+    SELECT B2.assets
+    FROM Branch B2
+    WHERE B2.branch_city = '부산' AND B2.branch_name <> B1.branch_name
+);

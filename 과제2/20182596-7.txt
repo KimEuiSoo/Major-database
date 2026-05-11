@@ -1,0 +1,7 @@
+Select customer_id,customer_name From Customer
+Where customer_id in (
+	Select distinct customer_id
+	From Depositor
+	Where customer_id not in(
+		Select distinct customer_id From Borrower
+));

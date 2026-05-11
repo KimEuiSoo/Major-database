@@ -1,0 +1,12 @@
+CREATE VIEW customer_avg_balance AS
+SELECT
+    C.customer_name,
+    AVG(A.balance) AS avg_balance
+FROM
+    Customer C
+JOIN
+    Depositor D ON C.customer_id = D.customer_id
+JOIN
+    Account A ON D.account_number = A.account_number
+GROUP BY
+    C.customer_name;

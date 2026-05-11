@@ -1,0 +1,1 @@
+SELECT employee_name, employee_length FROM Employee WHERE employee_length = (SELECT MIN(employee_length) FROM Employee);

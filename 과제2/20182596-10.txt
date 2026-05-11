@@ -1,0 +1,8 @@
+Select customer_id, customer_name From customer c
+Where customer_city = '서울' and exists (
+	Select 1 From Borrower b, Loan l, Loan_Branch lb, branch br
+	Where c.customer_id = b.customer_id and b.loan_number = l.loan_number
+	and l.loan_number = lb.loan_number
+	and lb.branch_name = br.branch_name
+	and br.branch_city = '서울'
+);

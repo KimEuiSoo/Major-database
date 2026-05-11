@@ -1,0 +1,3 @@
+SELECT DISTINCT branch_name
+FROM all_customer
+WHERE branch_name LIKE '%숭실%';

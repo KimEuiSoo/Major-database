@@ -1,0 +1,15 @@
+SELECT
+    D.customer_id,
+    AVG(A.balance) AS avg_balance
+FROM
+    Customer C
+JOIN
+    Depositor D ON C.customer_id = D.customer_id
+JOIN
+    Account A ON D.account_number = A.account_number
+WHERE
+    C.customer_city = '서울'
+GROUP BY
+    D.customer_id
+HAVING
+    COUNT(DISTINCT A.account_number) >= 3;

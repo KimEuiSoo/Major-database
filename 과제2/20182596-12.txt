@@ -1,0 +1,6 @@
+Update account
+Set balance = CASE 
+        When balance >= 10 Then balance * 1.05
+        Else balance * 1.03
+    End
+Where (balance >= 10 OR balance < 10);

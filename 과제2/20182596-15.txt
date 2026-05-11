@@ -1,0 +1,11 @@
+DELETE FROM Loan
+WHERE loan_number IN (
+    SELECT loan_number
+    FROM (
+        SELECT l.loan_number, l.amount, COALESCE(SUM(p.payment_amount), 0) AS total_payment
+        FROM Loan l
+        LEFT JOIN Payment p ON l.loan_number = p.loan_number
+        GROUP BY l.loan_number, l.amount
+    ) AS subquery
+    WHERE total_payment >= amount
+);
